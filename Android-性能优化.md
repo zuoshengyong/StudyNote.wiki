@@ -1,5 +1,6 @@
 一、布局优化
     删除无用的控件或者层级，有选择的使用ViewGroup;减少使用RelativeLayout，多使用LinearLayout、include、ViewStub和merge标签。
+
 二、绘制优化
       View的onDraw方法中避免执行大量操作；
       1、避免创建局部新对象；
@@ -9,8 +10,8 @@
       2、单例模式导致内存泄漏：常用注册监听时传入本类对象，但未执行解注册操作；
       3、属性动画导致内存泄漏：Activity页面中使用一类无限循环的动画，在activity销毁时未及时cancel掉；
 四、ListView和Bitmap优化
-    1、ListView：用ViewHolder避免在getView中执行耗时操作；根据滑动状态来控制执行任务，如图片加载等；开启硬件加速器；
-    2、Bitmap:通过BitmapFactory.Options来根据需求对图片进行采样；
+     1、ListView：用ViewHolder避免在getView中执行耗时操作；根据滑动状态来控制执行任务，如图片加载等；开启硬件加速器；
+     2、Bitmap:通过BitmapFactory.Options来根据需求对图片进行采样；
 五、线程优化
     1、尽量采用线程池，避免程序中存在大量Thread：线程池可避免线程创建和销毁带来的性能消耗，且能有效控制线程最大并发数量；
       避免因大量线程相互抢占资源而导致阻塞现象；
